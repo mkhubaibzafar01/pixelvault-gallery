@@ -1,0 +1,73 @@
+ :root {
+  --ink: #20231f; --muted: #777d73; --paper: #f8f8f4; --accent: #d56b4b;
+  --line: #e7e8e0; --serif: "Playfair Display", Georgia, serif; --sans: "DM Sans", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); }
+a { color: inherit; text-decoration: none; }
+.site-header { height: 78px; padding: 0 7.5%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; letter-spacing: -.7px; font-size: 19px; }
+.brand > span:last-child { color: var(--accent); margin-left: -8px; }
+.brand-mark { display: grid; place-items: center; width: 29px; height: 29px; border-radius: 9px 9px 9px 2px; color: white; background: var(--accent); font-family: var(--serif); }
+nav { display: flex; gap: 32px; color: #62675f; font-size: 13px; }
+nav a:hover { color: var(--accent); }
+.hero { min-height: 440px; padding: 92px 12% 75px; position: relative; overflow: hidden; background: #eeefe8; }
+.eyebrow { margin: 0 0 15px; color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: 2px; }
+h1, h2 { font-family: var(--serif); font-weight: 600; letter-spacing: -1.8px; }
+h1 { margin: 0; font-size: clamp(48px, 7vw, 76px); line-height: .99; }
+h1 em { color: var(--accent); font-weight: 600; }
+.hero-copy { color: var(--muted); font-size: 14px; margin: 22px 0 27px; }
+.primary-link { display: inline-flex; align-items: center; gap: 25px; background: var(--ink); color: white; padding: 13px 18px; border-radius: 3px; font-size: 12px; transition: background .2s; }
+.primary-link:hover { background: var(--accent); }
+.hero-decoration { position: absolute; right: 13%; top: 75px; color: #d9dacf; font-size: 230px; line-height: 1; transform: rotate(-12deg); }
+.gallery-section { padding: 82px 7.5% 95px; max-width: 1500px; margin: auto; }
+.section-heading { display: flex; justify-content: space-between; align-items: end; margin-bottom: 28px; }
+h2 { font-size: 42px; margin: 0; line-height: 1.1; }
+.photo-count { color: var(--muted); font-size: 12px; }
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.filter-btn { border: 1px solid transparent; background: transparent; color: #72766e; padding: 9px 14px; border-radius: 30px; font: 500 12px var(--sans); cursor: pointer; }
+.filter-btn:hover, .filter-btn.active { background: white; border-color: var(--line); color: var(--ink); }
+.search-box { display: flex; align-items: center; gap: 8px; background: white; border: 1px solid var(--line); padding: 0 12px; border-radius: 3px; color: var(--muted); }
+.search-box input { width: 170px; height: 36px; border: 0; outline: 0; font: 12px var(--sans); background: transparent; color: var(--ink); }
+.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.photo-card { min-width: 0; cursor: pointer; }
+.photo-image-wrap { overflow: hidden; background: #e8e9e1; aspect-ratio: 4 / 3; }
+.photo-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .55s cubic-bezier(.2,.7,.2,1); }
+.photo-card:hover img { transform: scale(1.055); }
+.photo-info { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 2px 0; gap: 10px; }
+.photo-info h3 { font: 600 14px var(--sans); margin: 0; }
+.photo-info span { color: var(--accent); font-size: 9px; letter-spacing: 1.2px; text-transform: uppercase; }
+.empty-state { text-align: center; padding: 55px 0; color: var(--muted); font-size: 14px; }
+.about-section { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; padding: 65px 12%; background: #eeefe8; align-items: center; }
+.about-section p:last-child { color: var(--muted); font-size: 14px; line-height: 1.9; max-width: 440px; }
+footer { padding: 25px 7.5%; display: flex; justify-content: space-between; align-items: center; }
+footer p { color: var(--muted); font-size: 11px; }
+.lightbox { position: fixed; inset: 0; z-index: 10; background: rgba(15,17,15,.94); display: none; align-items: center; justify-content: center; padding: 55px 90px; }
+.lightbox.open { display: flex; }
+.lightbox figure { margin: 0; max-width: min(100%, 1050px); max-height: 100%; }
+.lightbox figure img { display: block; max-width: 100%; max-height: calc(100vh - 145px); object-fit: contain; margin: auto; }
+.lightbox figcaption { display: flex; justify-content: space-between; gap: 20px; color: white; padding-top: 14px; font-size: 13px; }
+.lightbox figcaption small { color: #c3c7bf; text-transform: uppercase; letter-spacing: 1px; }
+.lightbox-close, .lightbox-arrow { position: absolute; border: 0; color: white; background: transparent; cursor: pointer; }
+.lightbox-close { top: 20px; right: 30px; font-size: 38px; }
+.lightbox-arrow { top: 50%; transform: translateY(-50%); font-size: 54px; padding: 10px; }
+.lightbox-arrow.prev { left: 22px; } .lightbox-arrow.next { right: 22px; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 800px) {
+  .hero { padding-left: 8%; } .hero-decoration { right: 3%; opacity: .6; font-size: 170px; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .gallery-section { padding-left: 5%; padding-right: 5%; }
+  .about-section { padding: 55px 8%; gap: 30px; }
+}
+@media (max-width: 560px) {
+  .site-header { height: 65px; padding: 0 5%; } nav { gap: 17px; }
+  .hero { min-height: 390px; padding: 75px 7%; } .hero-decoration { top: 190px; right: 4%; font-size: 120px; }
+  .toolbar { align-items: stretch; flex-direction: column; } .search-box input { width: 100%; }
+  .gallery-grid { grid-template-columns: 1fr; gap: 23px; }
+  .section-heading { align-items: start; flex-direction: column; gap: 12px; } h2 { font-size: 36px; }
+  .about-section { grid-template-columns: 1fr; gap: 12px; }
+  footer { padding: 22px 5%; align-items: start; gap: 12px; flex-direction: column; }
+  .lightbox { padding: 55px 45px; } .lightbox-arrow.prev { left: 3px; } .lightbox-arrow.next { right: 3px; }
+}

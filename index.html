@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A clean, responsive image gallery with search, category filters and a lightbox viewer.">
+  <title>Pixel Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Pixel Gallery home"><span class="brand-mark">P</span> pixel<span>gallery</span></a>
+    <nav aria-label="Main navigation"><a href="#gallery">Explore</a><a href="#about">About</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">A LITTLE INSPIRATION, EVERY DAY</p>
+      <h1>Find your next<br><em>favorite view.</em></h1>
+      <p class="hero-copy">A collection of moments, places and details worth pausing for.</p>
+      <a class="primary-link" href="#gallery">Explore gallery <span aria-hidden="true">↘</span></a>
+      <div class="hero-decoration" aria-hidden="true">✳</div>
+    </section>
+
+    <section class="gallery-section" id="gallery">
+      <div class="section-heading">
+        <div><p class="eyebrow">CURATED COLLECTION</p><h2>Photo stories</h2></div>
+        <p class="photo-count" id="photoCount">12 photographs</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter photos">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="nature">Nature</button>
+          <button class="filter-btn" data-filter="architecture">Architecture</button>
+          <button class="filter-btn" data-filter="travel">Travel</button>
+        </div>
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search photos..." aria-label="Search photos">
+        </label>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid" aria-live="polite"></div>
+      <p class="empty-state" id="emptyState" hidden>No photos found. Try another search.</p>
+    </section>
+
+    <section class="about-section" id="about">
+      <div><p class="eyebrow">ABOUT THIS PROJECT</p><h2>Made to make<br>you look closer.</h2></div>
+      <p>Pixel Gallery is a responsive photo gallery built with HTML, CSS and JavaScript. Browse by category, search for a moment, and open any photograph for a closer look.</p>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">P</span> pixel<span>gallery</span></a><p>Designed & built with care · 2026</p></footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+    <button class="lightbox-close" id="closeLightbox" aria-label="Close photo viewer">×</button>
+    <button class="lightbox-arrow prev" id="prevPhoto" aria-label="Previous photo">‹</button>
+    <figure><img id="lightboxImage" src="" alt=""><figcaption><span id="lightboxTitle"></span><small id="lightboxCategory"></small></figcaption></figure>
+    <button class="lightbox-arrow next" id="nextPhoto" aria-label="Next photo">›</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
